@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3E5641">
+  <meta name="description" content="Planea una mañana de trabajo en Grano & Mesa, Miraflores.">
+  <title>Arma tu mañana de trabajo | Grano &amp; Mesa</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Grano & Mesa, inicio">Grano <span>&amp;</span> Mesa</a>
+    <span class="header-note">Café rico, ideas claras</span>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">TU ESPACIO DE TRABAJO EN MIRAFLORES</p>
+      <h1 id="page-title">Una mañana<br><em>bien aprovechada.</em></h1>
+      <p class="hero-copy">Un buen café, tu mesa lista y espacio para enfocarte. Arma tu plan y nos vemos.</p>
+      <div class="plan-note"><span class="plug-icon" aria-hidden="true">↗</span><span><strong>De 9 a. m. a 12 p. m.</strong><br>Mesa con enchufe y recarga de café filtrado</span></div>
+    </section>
+
+    <div class="planner-layout">
+      <section class="planner-card" aria-labelledby="plan-heading">
+        <div class="section-heading"><span class="step">01</span><div><p class="eyebrow">PRIMERO, TU PLAN</p><h2 id="plan-heading">¿Cuándo vienes?</h2></div></div>
+        <div class="choice-row">
+          <label class="field-label" for="day">Día de la semana</label>
+          <select id="day" name="day">
+            <option value="Lunes">Lunes</option><option value="Martes">Martes</option><option value="Miércoles">Miércoles</option><option value="Jueves">Jueves</option>
+          </select>
+        </div>
+        <div class="choice-row people-row">
+          <span class="field-label" id="people-label">Personas</span>
+          <div class="people-control" role="group" aria-labelledby="people-label">
+            <button class="round-button" id="people-minus" type="button" aria-label="Quitar una persona">−</button>
+            <output id="people-count" aria-live="polite">1</output>
+            <button class="round-button" id="people-plus" type="button" aria-label="Agregar una persona">+</button>
+          </div>
+        </div>
+
+        <div class="section-heading menu-heading"><span class="step">02</span><div><p class="eyebrow">ALGO RICO PARA ACOMPAÑAR</p><h2>Arma tu pedido</h2></div></div>
+        <p class="menu-hint">Elige lo que quieras; las cantidades son para todo el grupo.</p>
+        <div class="menu-list" id="menu-list" aria-label="Carta">
+          <article class="menu-item" data-id="filtrado" data-name="Café filtrado" data-price="12"><div class="item-mark coffee" aria-hidden="true">☕</div><div class="item-info"><h3>Café filtrado</h3><p>S/ 12</p></div><div class="quantity-control"><button type="button" class="qty-button" aria-label="Quitar café filtrado">−</button><output aria-live="polite">0</output><button type="button" class="qty-button" aria-label="Agregar café filtrado">+</button></div></article>
+          <article class="menu-item" data-id="espresso" data-name="Espresso o bebida con leche" data-price="11"><div class="item-mark espresso" aria-hidden="true">◉</div><div class="item-info"><h3>Espresso o bebida con leche</h3><p>S/ 11</p></div><div class="quantity-control"><button type="button" class="qty-button" aria-label="Quitar espresso o bebida con leche">−</button><output aria-live="polite">0</output><button type="button" class="qty-button" aria-label="Agregar espresso o bebida con leche">+</button></div></article>
+          <article class="menu-item" data-id="salado" data-name="Snack salado" data-price="9"><div class="item-mark savory" aria-hidden="true">✳</div><div class="item-info"><h3>Snack salado</h3><p>S/ 9</p></div><div class="quantity-control"><button type="button" class="qty-button" aria-label="Quitar snack salado">−</button><output aria-live="polite">0</output><button type="button" class="qty-button" aria-label="Agregar snack salado">+</button></div></article>
+          <article class="menu-item" data-id="postre" data-name="Postre" data-price="10"><div class="item-mark sweet" aria-hidden="true">✿</div><div class="item-info"><h3>Postre</h3><p>S/ 10</p></div><div class="quantity-control"><button type="button" class="qty-button" aria-label="Quitar postre">−</button><output aria-live="polite">0</output><button type="button" class="qty-button" aria-label="Agregar postre">+</button></div></article>
+          <article class="menu-item" data-id="combo" data-name="Combo café + snack" data-price="18"><div class="item-mark combo" aria-hidden="true">✦</div><div class="item-info"><h3>Combo café + snack</h3><p>S/ 18</p></div><div class="quantity-control"><button type="button" class="qty-button" aria-label="Quitar combo café más snack">−</button><output aria-live="polite">0</output><button type="button" class="qty-button" aria-label="Agregar combo café más snack">+</button></div></article>
+        </div>
+      </section>
+
+      <aside class="summary-card" aria-labelledby="summary-heading">
+        <div class="summary-top"><p class="eyebrow">TU MAÑANA EN</p><h2 id="summary-heading">Grano &amp; Mesa</h2><div class="summary-meta"><span id="summary-day">Lunes</span><span class="meta-dot">·</span><span>9 a. m. – 12 p. m.</span></div></div>
+        <div class="summary-detail"><span class="summary-icon" aria-hidden="true">♧</span><span id="summary-people">1 persona</span><span class="detail-note">mesa con enchufe</span></div>
+        <div class="order-summary"><h3>Tu pedido</h3><div id="order-lines" class="order-lines"><p class="empty-order">Tu pedido aparecerá aquí</p></div></div>
+        <div class="total-row"><span>Total estimado</span><strong id="total">S/ 0</strong></div>
+        <p class="recharge-note">Incluye recarga de café filtrado durante tu mañana.</p>
+        <a class="whatsapp-button" id="whatsapp-link" href="https://wa.me/51999999999" target="_blank" rel="noopener noreferrer"><span>Reservar por WhatsApp</span><span class="arrow" aria-hidden="true">↗</span></a>
+        <p class="booking-note" id="booking-note" aria-live="polite">Elige algo de la carta para preparar tu mensaje.</p>
+      </aside>
+    </div>
+  </main>
+  <footer><span>Grano &amp; Mesa</span><span>Una pausa que te hace bien · Miraflores</span></footer>
+</body>
+</html>
